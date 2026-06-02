@@ -1,0 +1,137 @@
+.container-login {
+    min-height: 100vh;
+    width: 100%;
+    /* Add a neat, simple, blur background */
+    background: radial-gradient(circle at 50% 50%, #00ff8815 0%, #000 70%);
+    display: flex;
+    flex-direction: column;
+}
+
+/* LOGO */
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 48px;
+    z-index: 10;
+}
+
+.logo-section img {
+    width: 32px;
+    height: 32px;
+}
+
+.app-name {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* AUTH BOX */
+.box {
+    width: 400px;
+    margin: 40px auto;
+    background: #0a0a0aa8; /* semi-transparent to let blur show through */
+    backdrop-filter: blur(10px);
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    z-index: 10;
+}
+
+.head {
+    display: flex;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.tab {
+    flex: 1;
+    padding: 14px;
+    background: transparent;
+    border: none;
+    color: #555;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.tab:hover {
+    color: #888;
+}
+
+.tab.active {
+    color: #00ff88;
+    background: rgba(0, 255, 136, 0.05);
+    border-bottom: 2px solid #00ff88;
+}
+
+/* FORM */
+.form {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form input {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(17, 17, 17, 0.8);
+    border: 1px solid #222;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+}
+
+.form input:focus {
+    border-color: #00ff88;
+}
+
+.form input::placeholder {
+    color: #444;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #00ff88;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+    margin-top: 6px;
+}
+
+.submit-btn:hover {
+    background: #00cc6a;
+}
+
+/* Error messages */
+.form + p {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 500;
+}
+
+/* Bootstrap overrides (since we removed bootstrap) */
+.mt-5 { margin-top: 0 !important; }
+.mt-3 { margin-top: 0 !important; }
+.mb-3 { margin-bottom: 0 !important; }
+.text-center { text-align: center; }
+
+@media (max-width: 480px) {
+    .box { width: 90%; margin: 20px auto; }
+    .logo-section { padding: 16px 24px; }
+}

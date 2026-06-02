@@ -1,0 +1,395 @@
+/* ═══ RouteResults ═══ */
+.rr-page {
+    min-height: 100vh;
+    background: #000;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.rr-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 48px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.rr-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.rr-logo img {
+    width: 28px;
+    height: 28px;
+}
+
+.rr-logo span {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.rr-header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.rr-btn-ghost {
+    padding: 8px 18px;
+    background: transparent;
+    color: #888;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.rr-btn-ghost:hover {
+    border-color: #00ff88;
+    color: #00ff88;
+}
+
+.rr-btn-logout {
+    padding: 8px 18px;
+    background: transparent;
+    color: #ff3366;
+    border: 1px solid rgba(255, 51, 102, 0.3);
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rr-btn-logout:hover {
+    border-color: #ff3366;
+    background: rgba(255, 51, 102, 0.08);
+}
+
+/* ─── Content ─── */
+.rr-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* ─── Loading / Error ─── */
+.rr-loading, .rr-error-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    gap: 16px;
+}
+
+.rr-loading-spinner {
+    width: 32px;
+    height: 32px;
+    border: 2px solid #222;
+    border-top-color: #00ff88;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+.rr-loading p, .rr-error-page p {
+    color: #555;
+    font-size: 14px;
+}
+
+.rr-error-page h2 {
+    color: #ff3366;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ─── Comparison Stats ─── */
+.rr-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.rr-stat-card {
+    padding: 18px;
+    background: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rr-stat-card:hover {
+    border-color: #333;
+}
+
+.rr-stat-card.active {
+    border-color: #00ff88;
+}
+
+.rr-stat-card.active.fastest {
+    border-color: #00ff88;
+}
+
+.rr-stat-card.active.greenest {
+    border-color: #00ff88;
+}
+
+.rr-stat-badge {
+    color: #888;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.rr-stat-badge.green {
+    color: #888;
+}
+
+.rr-stat-card.active .rr-stat-badge {
+    color: #00ff88;
+}
+
+.rr-stat-row {
+    display: flex;
+    gap: 20px;
+}
+
+.rr-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rr-stat-label {
+    color: #555;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rr-stat-value {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.rr-carbon-savings {
+    margin-top: 10px;
+    padding: 6px 10px;
+    background: rgba(0, 255, 136, 0.05);
+    border: 1px solid rgba(0, 255, 136, 0.1);
+    border-radius: 4px;
+    color: #00ff88;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Single Stats */
+.rr-single-stats {
+    margin-bottom: 20px;
+}
+
+.rr-stat-card.single {
+    cursor: default;
+}
+
+/* ─── Map ─── */
+.rr-map-container {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #1a1a1a;
+}
+
+.rr-map-container .leaflet-container {
+    height: 400px;
+    width: 100%;
+    background: #111;
+}
+
+/* Removed dark map tiles per user request */
+
+/* ─── Multi-Driver Cards ─── */
+.rr-drivers-section {
+    margin-bottom: 20px;
+}
+
+.rr-drivers-title {
+    color: #888;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 12px 0;
+}
+
+.rr-drivers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+}
+
+.rr-driver-card {
+    padding: 14px;
+    background: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    border-radius: 6px;
+}
+
+.rr-driver-name {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rr-driver-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.rr-driver-stats {
+    display: flex;
+    gap: 14px;
+}
+
+.rr-driver-stat-label {
+    color: #555;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.rr-driver-stat-value {
+    color: #ccc;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ─── Timeline ─── */
+.rr-timeline-section {
+    margin-bottom: 20px;
+}
+
+.rr-timeline-title {
+    color: #888;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 16px 0;
+}
+
+.rr-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+}
+
+.rr-timeline-item {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    position: relative;
+}
+
+.rr-timeline-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 20px;
+    flex-shrink: 0;
+}
+
+.rr-timeline-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #00ff88;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.rr-timeline-connector {
+    width: 1px;
+    flex: 1;
+    background: #222;
+}
+
+.rr-timeline-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.rr-timeline-name {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.rr-timeline-explanation {
+    color: #555;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.rr-timeline-badges {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.rr-timeline-badge {
+    padding: 2px 8px;
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 4px;
+    color: #888;
+    font-size: 11px;
+}
+
+.rr-timeline-badge.deadline {
+    border-color: rgba(255, 51, 102, 0.2);
+    color: #ff3366;
+}
+
+/* ─── Source Marker ─── */
+.custom-source-marker div {
+    background: #00ff88 !important;
+    border: 3px solid #000 !important;
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.5) !important;
+}
+
+/* ─── Animations ─── */
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+    .rr-header { padding: 16px 20px; }
+    .rr-content { padding: 16px; }
+    .rr-comparison { grid-template-columns: 1fr; }
+    .rr-stat-row { flex-wrap: wrap; }
+    .rr-map-container .leaflet-container { height: 300px; }
+}

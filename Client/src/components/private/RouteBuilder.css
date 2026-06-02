@@ -1,0 +1,810 @@
+/* ═══ RouteBuilder Page ═══ */
+.rb-page {
+    min-height: 100vh;
+    background: #000;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Header ─── */
+.rb-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 48px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.rb-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.rb-logo img {
+    width: 28px;
+    height: 28px;
+}
+
+.rb-logo span {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.rb-header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* ─── Steps ─── */
+.rb-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 48px;
+    gap: 0;
+}
+
+.rb-step-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rb-step-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    background: #0a0a0a;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rb-step-circle.active {
+    border-color: #00ff88;
+    color: #00ff88;
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.15);
+}
+
+.rb-step-circle.completed {
+    background: #00ff88;
+    border-color: #00ff88;
+    color: #000;
+}
+
+.rb-step-label {
+    color: #555;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.rb-step-label.active {
+    color: #00ff88;
+}
+
+.rb-step-line {
+    width: 60px;
+    height: 1px;
+    background: #222;
+    margin: 0 12px;
+}
+
+.rb-step-line.completed {
+    background: #00ff88;
+}
+
+/* ─── Content ─── */
+.rb-content {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+}
+
+/* ─── Cards ─── */
+.rb-card {
+    background: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    padding: 32px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.rb-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.rb-card-icon {
+    font-size: 20px;
+}
+
+.rb-card-header h2 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.rb-card-desc {
+    color: #555;
+    font-size: 14px;
+    margin: 0 0 24px 0;
+}
+
+.rb-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ─── Inputs ─── */
+.rb-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.rb-input:focus {
+    border-color: #00ff88;
+}
+
+.rb-input::placeholder {
+    color: #444;
+}
+
+/* ─── Autocomplete ─── */
+.autocomplete-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #111;
+    border: 1px solid #222;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.autocomplete-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.15s;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.autocomplete-item:hover {
+    background: #1a1a1a;
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.autocomplete-text {
+    color: #ccc;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ─── Buttons ─── */
+.rb-btn-primary {
+    padding: 12px 24px;
+    background: #00ff88;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.rb-btn-primary:hover {
+    background: #00cc6a;
+}
+
+.rb-btn-primary:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.rb-btn-secondary {
+    padding: 10px 20px;
+    background: transparent;
+    color: #00ff88;
+    border: 1px solid #00ff88;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rb-btn-secondary:hover {
+    background: rgba(0, 255, 136, 0.08);
+}
+
+.rb-btn-ghost,
+.rb-btn-ghost-sm {
+    padding: 10px 20px;
+    background: transparent;
+    color: #888;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.rb-btn-ghost:hover,
+.rb-btn-ghost-sm:hover {
+    border-color: #00ff88;
+    color: #00ff88;
+}
+
+.rb-btn-ghost-sm {
+    padding: 6px 14px;
+    font-size: 12px;
+}
+
+.rb-btn-logout {
+    padding: 8px 18px;
+    background: transparent;
+    color: #ff3366;
+    border: 1px solid rgba(255, 51, 102, 0.3);
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.rb-btn-logout:hover {
+    border-color: #ff3366;
+    background: rgba(255, 51, 102, 0.08);
+}
+
+.rb-btn-remove {
+    background: transparent;
+    border: none;
+    color: #555;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color 0.2s;
+}
+
+.rb-btn-remove:hover {
+    color: #ff3366;
+}
+
+.rb-btn-optimize {
+    width: 100%;
+    padding: 14px;
+    background: #00ff88;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.rb-btn-optimize:hover {
+    background: #00cc6a;
+}
+
+.rb-btn-optimize:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ─── Coords Badge ─── */
+.rb-coords-badge {
+    color: #888;
+    font-size: 12px;
+    padding: 6px 10px;
+    background: #111;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.rb-coords-badge.small {
+    font-size: 11px;
+    padding: 4px 8px;
+}
+
+/* ─── Source Confirmed ─── */
+.rb-source-confirmed {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 6px;
+}
+
+.rb-source-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rb-source-icon {
+    font-size: 18px;
+}
+
+.rb-source-info strong {
+    color: #fff;
+    font-size: 14px;
+    display: block;
+}
+
+.rb-source-info small {
+    color: #555;
+    font-size: 12px;
+}
+
+/* ─── Category Badges ─── */
+.rb-category-badge,
+.rb-category-badge-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: #000;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rb-category-badge-sm {
+    font-size: 11px;
+    padding: 3px 8px;
+}
+
+.rb-stop-meta {
+    display: flex;
+    gap: 8px;
+}
+
+/* ─── Deadline ─── */
+.rb-deadline-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rb-label {
+    color: #888;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rb-datetime {
+    color-scheme: dark;
+}
+
+.rb-deadline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    background: rgba(255, 51, 102, 0.1);
+    border: 1px solid rgba(255, 51, 102, 0.2);
+    border-radius: 4px;
+    color: #ff3366;
+    font-size: 11px;
+}
+
+/* ─── Stops List ─── */
+.rb-stops-list {
+    margin-top: 12px;
+}
+
+.rb-stops-title {
+    color: #888;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+}
+
+.rb-stop-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+}
+
+.rb-stop-card:hover {
+    border-color: #333;
+}
+
+.rb-stop-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    color: #00ff88;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.rb-stop-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.rb-stop-name {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rb-stop-badges {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+/* ─── Driver Toggle ─── */
+.rb-driver-toggle {
+    display: flex;
+    gap: 1px;
+    background: #1a1a1a;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.rb-toggle-btn {
+    flex: 1;
+    padding: 12px;
+    background: #0a0a0a;
+    border: none;
+    color: #555;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.rb-toggle-btn.active {
+    color: #00ff88;
+    background: #111;
+}
+
+.rb-toggle-btn:hover:not(.active) {
+    color: #888;
+}
+
+/* ─── Multi-Driver Section ─── */
+.rb-multi-driver-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.rb-driver-count {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rb-count-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.rb-count-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid #222;
+    background: #111;
+    color: #888;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rb-count-btn.active {
+    border-color: #00ff88;
+    color: #00ff88;
+    background: rgba(0, 255, 136, 0.05);
+}
+
+.rb-driver-input-card {
+    padding: 14px;
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rb-driver-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.rb-driver-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ─── Vehicle Grid ─── */
+.rb-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rb-vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.rb-vehicle-card {
+    padding: 14px 10px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.rb-vehicle-card:hover {
+    border-color: #333;
+}
+
+.rb-vehicle-card.active {
+    border-color: #00ff88;
+    background: rgba(0, 255, 136, 0.03);
+}
+
+.rb-vehicle-icon {
+    font-size: 22px;
+}
+
+.rb-vehicle-label {
+    color: #888;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.rb-vehicle-card.active .rb-vehicle-label {
+    color: #00ff88;
+}
+
+/* ─── Optimize Grid ─── */
+.rb-optimize-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.rb-opt-card {
+    padding: 16px 10px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.rb-opt-card:hover {
+    border-color: #333;
+}
+
+.rb-opt-card.active {
+    border-color: #00ff88;
+    background: rgba(0, 255, 136, 0.03);
+}
+
+.rb-opt-icon {
+    font-size: 22px;
+}
+
+.rb-opt-title {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rb-opt-desc {
+    color: #555;
+    font-size: 11px;
+    text-align: center;
+}
+
+.rb-opt-card.active .rb-opt-title {
+    color: #00ff88;
+}
+
+/* ─── Summary ─── */
+.rb-summary {
+    padding: 16px;
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 6px;
+}
+
+.rb-summary h4 {
+    color: #888;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 12px 0;
+}
+
+.rb-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.rb-summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rb-summary-label {
+    color: #555;
+    font-size: 11px;
+}
+
+.rb-summary-value {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ─── Navigation Buttons ─── */
+.rb-nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* ─── Error ─── */
+.rb-error {
+    padding: 12px 16px;
+    background: rgba(255, 51, 102, 0.06);
+    border: 1px solid rgba(255, 51, 102, 0.15);
+    border-radius: 6px;
+    color: #ff3366;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/* ─── Spinner ─── */
+.rb-spinner-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.rb-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #000;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animation class */
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.slide-in-down {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+    .rb-header { padding: 16px 20px; }
+    .rb-content { padding: 0 16px 40px; }
+    .rb-card { padding: 20px; }
+    .rb-vehicle-grid { grid-template-columns: repeat(2, 1fr); }
+    .rb-optimize-grid { grid-template-columns: 1fr; }
+    .rb-steps { padding: 20px 16px; gap: 0; }
+    .rb-step-line { width: 30px; }
+}

@@ -1,0 +1,303 @@
+/* ═══ Dashboard ═══ */
+.dash-page {
+    min-height: 100vh;
+    background: #000;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 48px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.dash-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.dash-logo img {
+    width: 28px;
+    height: 28px;
+}
+
+.dash-logo span {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.dash-header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.dash-btn-primary {
+    padding: 8px 20px;
+    background: #00ff88;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.dash-btn-primary:hover {
+    background: #00cc6a;
+}
+
+.dash-btn-ghost {
+    padding: 8px 18px;
+    background: transparent;
+    color: #888;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.dash-btn-ghost:hover {
+    border-color: #00ff88;
+    color: #00ff88;
+}
+
+.dash-btn-logout {
+    padding: 8px 18px;
+    background: transparent;
+    color: #ff3366;
+    border: 1px solid rgba(255, 51, 102, 0.3);
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.dash-btn-logout:hover {
+    border-color: #ff3366;
+    background: rgba(255, 51, 102, 0.08);
+}
+
+/* ─── Content ─── */
+.dash-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+.dash-title-section {
+    margin-bottom: 28px;
+}
+
+.dash-title {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+}
+
+.dash-subtitle {
+    color: #555;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ─── Loading ─── */
+.dash-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    gap: 16px;
+}
+
+.dash-loading-spinner {
+    width: 32px;
+    height: 32px;
+    border: 2px solid #222;
+    border-top-color: #00ff88;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+.dash-loading p {
+    color: #555;
+    font-size: 14px;
+}
+
+/* ─── Empty State ─── */
+.dash-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    gap: 16px;
+}
+
+.dash-empty-icon {
+    font-size: 40px;
+    opacity: 0.3;
+}
+
+.dash-empty h3 {
+    color: #888;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.dash-empty p {
+    color: #555;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ─── Route Cards ─── */
+.dash-routes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dash-route-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.dash-route-card:hover {
+    border-color: #333;
+}
+
+.dash-route-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: #111;
+    color: #00ff88;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.dash-route-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dash-route-source {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dash-route-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.dash-route-tag {
+    color: #555;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dash-route-tag .tag-value {
+    color: #888;
+}
+
+.dash-route-stats {
+    display: flex;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.dash-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.dash-stat-label {
+    color: #555;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dash-stat-value {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dash-route-actions {
+    flex-shrink: 0;
+}
+
+.dash-btn-delete {
+    background: transparent;
+    border: 1px solid rgba(255, 51, 102, 0.15);
+    color: #555;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.dash-btn-delete:hover {
+    color: #ff3366;
+    border-color: #ff3366;
+}
+
+.dash-btn-delete:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+    .dash-header { padding: 16px 20px; }
+    .dash-content { padding: 20px 16px; }
+    .dash-route-card { flex-direction: column; align-items: flex-start; }
+    .dash-route-stats { width: 100%; justify-content: flex-start; }
+    .dash-stat { align-items: flex-start; }
+}

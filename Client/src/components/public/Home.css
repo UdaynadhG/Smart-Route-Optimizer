@@ -1,0 +1,227 @@
+.home-page {
+    position: relative;
+    min-height: 100vh;
+    background: #000;
+    overflow: hidden;
+}
+
+.dijkstra-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.home-overlay {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── Header ─── */
+.home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+}
+
+.home-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-dot {
+    width: 10px;
+    height: 10px;
+    background: #00ff88;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+.logo-text {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    font-family: system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.5px;
+}
+
+.home-nav {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-btn {
+    padding: 8px 24px;
+    background: transparent;
+    border: 1px solid #333;
+    color: #888;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav-btn:hover {
+    border-color: #00ff88;
+    color: #00ff88;
+}
+
+.nav-btn-primary {
+    background: #00ff88;
+    color: #000;
+    border-color: #00ff88;
+    font-weight: 600;
+}
+
+.nav-btn-primary:hover {
+    background: #00cc6a;
+    border-color: #00cc6a;
+    color: #000;
+}
+
+/* ─── Hero ─── */
+.home-hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 48px;
+    max-width: 700px;
+    animation: fadeUp 0.8s ease-out;
+}
+
+.hero-tag {
+    color: #00ff88;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.hero-title {
+    color: #fff;
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 24px 0;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.hero-accent {
+    color: #00ff88;
+}
+
+.hero-desc {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 500px;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+}
+
+.btn-primary {
+    padding: 12px 32px;
+    background: #00ff88;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.btn-primary:hover {
+    background: #00cc6a;
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    padding: 12px 32px;
+    background: transparent;
+    color: #888;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.btn-outline:hover {
+    border-color: #555;
+    color: #fff;
+}
+
+/* ─── Features ─── */
+.home-features {
+    display: flex;
+    gap: 1px;
+    background: #1a1a1a;
+    border-top: 1px solid #1a1a1a;
+    margin-top: auto;
+}
+
+.feature {
+    flex: 1;
+    padding: 32px;
+    background: #000;
+    position: relative;
+}
+
+.feature-indicator {
+    width: 4px;
+    height: 4px;
+    background: #00ff88;
+    border-radius: 50%;
+    margin-bottom: 14px;
+    box-shadow: 0 0 8px #00ff88;
+}
+
+.feature h3 {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.feature p {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+    .home-header { padding: 16px 24px; }
+    .home-hero { padding: 0 24px; }
+    .hero-title { font-size: 36px; }
+    .home-features { flex-direction: column; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-outline { width: 100%; text-align: center; }
+}
