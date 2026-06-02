@@ -275,7 +275,7 @@ function RouteBuilder() {
             optimizeFor,
         };
 
-        const url = 'http://localhost:3000/api/routes/optimize';
+        const url = 'https://smart-route-optimizer-l72a.onrender.com/api/routes/optimize';
 
         try {
             const response = await axios.post(url, payload, {
@@ -295,7 +295,7 @@ function RouteBuilder() {
                         navigate('/auth?mode=login');
                         return;
                     }
-                    const refreshRes = await axios.post('http://localhost:3000/user-auth/token', { token: refreshToken });
+                    const refreshRes = await axios.post('https://smart-route-optimizer-l72a.onrender.com/user-auth/token', { token: refreshToken });
                     sessionStorage.setItem('accessToken', refreshRes.data.accessToken);
 
                     const retryRes = await axios.post(url, payload, {
@@ -323,7 +323,7 @@ function RouteBuilder() {
     const handleLogOut = async () => {
         const refreshToken = localStorage.getItem('refreshToken');
         try {
-            await axios.delete('http://localhost:3000/user-auth/logout', {
+            await axios.delete('https://smart-route-optimizer-l72a.onrender.com/user-auth/logout', {
                 data: { token: refreshToken },
             });
             localStorage.removeItem('refreshToken');
